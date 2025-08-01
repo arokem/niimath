@@ -3,6 +3,7 @@ requires = [
   "setuptools_scm>=7",
   "scikit-build-core>=0.11; python_version >= '3.9'",
   "scikit-build-core[pyproject]>=0.5; python_version < '3.9'",
+  "numpy>=1.19.0",
 ]
 build-backend = "scikit_build_core.build"
 
@@ -21,6 +22,13 @@ name = "niimath"
 description = "NIfTI arithmetic utilities"
 readme = "README.md"
 requires-python = ">=3.7"
+dependencies = [
+  "numpy>=1.19.0",
+]
+optional-dependencies = {
+  "nibabel" = ["nibabel>=3.0.0"],
+  "full" = ["nibabel>=3.0.0", "matplotlib", "scipy"],
+}
 keywords = ["research", "neuroimaging", "neuroscience", "mri", "nifti", "dcm", "nii", "nitrc"]
 license = {file = "LICENSE"}
 authors = [
