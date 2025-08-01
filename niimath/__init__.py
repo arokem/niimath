@@ -1,4 +1,4 @@
-"""Thin wrapper around niimath binary"""
+"""Python interface to niimath: NIfTI arithmetic utilities"""
 __author__ = "Casper da Costa-Luis <https://github.com/casperdcl>"
 __date__ = "2025"
 # version detector. Precedence: installed dist, git, 'UNKNOWN'
@@ -11,7 +11,15 @@ except ImportError: # pragma: nocover
         __version__ = get_version(root="../..", relative_to=__file__)
     except (ImportError, LookupError):
         __version__ = "UNKNOWN"
-__all__ = ['bin', 'bin_path', 'main']
+
+# Import high-level interface
+try:
+    from .core import NiimathImage, load, zeros_like, ones_like, create_image
+    __all__ = ['NiimathImage', 'load', 'zeros_like', 'ones_like', 'create_image', 
+               'bin', 'bin_path', 'main']
+except ImportError:
+    # Fallback to just the subprocess interface
+    __all__ = ['bin', 'bin_path', 'main']
 
 import os
 import platform
@@ -40,6 +48,8 @@ if system != "Windows" and bin_path.exists():
 
 def main(args=None, **run_kwargs):
     """
+    Run niimath as subprocess.
+    
     Arguments:
       args: defaults to `sys.argv[1:]`.
       **run_kwargs: passed to `subprocess.run`.
